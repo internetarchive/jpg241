@@ -1,6 +1,6 @@
 #!/usr/bin/env -S deno run --location https://jpg241.dev.archive.org --no-check --allow-read=. --allow-write=. --allow-net --allow-run --allow-import --watch
 
-import httpd from 'https://deno.land/x/httpd/mod.js'
+import httpd from 'https://esm.archive.org/gh/internetarchive/httpd/mod.js'
 import { warn } from 'https://av.archive.org/js/util/log.js'
 import {
   exe, esc, ARRAY, CONTINUE,
@@ -48,11 +48,11 @@ httpd(async (req, headers) => {
     await writer.releaseLock()
     await p.stdin.close()
 
-    // eslint-disable-next-line consistent-return
+
     return new Response((await p.output()).stdout, { headers })
   }
 
   // may not be a progressive JPEG - send the entire file
-  // eslint-disable-next-line consistent-return
+
   return new Response(await Deno.readFile(fi), { headers, type: 'opaque' })
 })
